@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" style="--accent:#0e7490">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cap Table Dilution · Free Open-Source Calculator</title>
+<meta name="description" content="Model founders, option pool, SAFEs and priced rounds, and see who owns what after each round.">
+<meta property="og:title" content="Cap Table Dilution">
+<meta property="og:description" content="Model founders, option pool, SAFEs and priced rounds, and see who owns what after each round.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/cap-table-dilution/">
+<meta property="og:image" content="https://essa-shakeel.github.io/cap-table-dilution/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/cap-table-dilution/assets/og.png">
+<meta name="theme-color" content="#0e7490">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7490'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#73 · Business & Freelance</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/cap-table-dilution">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Cap Table Dilution</h1>
+    <p class="lead">Model founders, option pool, SAFEs and priced rounds, and see who owns what after each round.</p>
+  </section>
+
+  <div class="grid wide">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Founders and option pool</h2>
+      <p class="muted">List each founder's shares. The option pool is sized to the percent you enter, of fully diluted shares, before any round. Your entries are saved in this browser only.</p>
+      <div class="row">
+        <label class="field"><span>Option pool at start (%)</span><input type="number" name="poolPct" value="10" min="0" max="90" step="any"><small>Of fully diluted shares</small></label>
+      </div>
+    </form>
+    <section class="card">
+      <h2>Founder shares</h2>
+      <div id="founders"></div>
+    </section>
+    <section class="card">
+      <h2>Events, in order</h2>
+      <p class="muted">A post-money SAFE converts at the next priced round, at amount / cap of the capitalization just before it. A priced round sets the pre-money, the new money and the pool target after the round. Pool top-ups are part of the pre-money.</p>
+      <div id="events"></div>
+    </section>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <div class="chart"><canvas id="chart" role="img" aria-label="Stacked bar chart of ownership by holder after each event"></canvas></div>
+      <h3>Ownership after each event</h3>
+      <div id="table"></div>
+      <h3>Founder dilution</h3>
+      <div id="dilution"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>Each stage shows the cap table after one event. Ownership is shares held divided by total shares outstanding, so the percentages in a stage add to 100%.</p>
+    <p><strong>Post-money SAFE.</strong> A SAFE of <code>amount</code> at a post-money cap owns <code>amount / cap</code> of the capitalization just before the next priced round. Its shares are <code>existing shares x r / (1 - r)</code>, where <code>r = amount / cap</code>. Several SAFEs add their fractions into one <code>r</code>. The stage after a SAFE shows this pre-round position, before any conversion happens.</p>
+    <p><strong>Priced round.</strong> Converting SAFEs join the pre-money share count. Price per share is <code>pre-money / pre-money shares</code>, and new shares are <code>investment / price</code>. Post-money is <code>pre-money + investment</code>.</p>
+    <p><strong>Option pool top-up.</strong> If the pool is below its target after the round, new pool shares are added to the pre-money. With <code>k = post-money / pre-money</code> and target <code>p</code>, the top-up is <code>(p x k x T - pool) / (1 - p x k)</code>, where <code>T</code> is the pre-round share count.</p>
+    <p>Limits: every SAFE converts at its cap. The model does not check for a lower round price or a discount, which would give the SAFE more shares. It also leaves out option exercises, vesting, pro rata rights and the liquidation preferences of preferred stock. Check the final terms with your lawyer before you sign anything.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/cap-table-dilution">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

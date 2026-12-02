@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Founder shares and an option pool sized as a percent of fully diluted shares",
+    "Post-money SAFEs that convert at the next priced round, at amount / cap",
+    "Priced rounds with pre-money, new money and a pool top-up in the pre-money",
+    "Ownership by holder after every event, with price per share",
+    "Founder dilution and a stacked chart of ownership, saved in your browser"
+  ],
+  "how": "A post-money SAFE holds `amount / cap` of the capitalization before the next priced round. Price per share is `pre-money / pre-money shares`, and new shares are `investment / price`. The pool top-up is `(p x k x T - pool) / (1 - p x k)`, where `k` is post-money over pre-money and `T` is the pre-round share count.",
+  "topics": ["cap-table", "startup", "equity"]
+}
